@@ -1,0 +1,7 @@
+task
+task/*
+node_modules
+.env
+tests*
+.idea
+.DS_Store
