@@ -1,5 +1,6 @@
 import { createInterface } from "readline";
 import { stdin, stdout } from "process";
+import * as navigation from "./navigation.js";
 
 const MESSAGES = {
   prompt: ">",
@@ -25,7 +26,7 @@ export function startRepl(initialCwd) {
   rl.on("SIGINT", onExit);
 
   const ask = () => {
-    rl.question(MESSAGES.prompt + " ", (line) => {
+    rl.question(MESSAGES.prompt + " ", async (line) => {
       const input = line?.trim() ?? "";
 
       if (input === ".exit") {
@@ -40,11 +41,14 @@ export function startRepl(initialCwd) {
       }
 
       const [command, ...args] = input.split(/\s+/);
-      const result = dispatch(command, args, cwd);
+      const result = await dispatch(command, args, cwd);
 
       if (result.success) {
         if (result.newCwd !== undefined) {
           cwd = result.newCwd;
+        }
+        if (result.output) {
+          console.log(result.output);
         }
         console.log(MESSAGES.cwd(cwd));
       } else if (result.error === "invalid") {
@@ -60,13 +64,14 @@ export function startRepl(initialCwd) {
   ask();
 }
 
-function dispatch(command, args, cwd) {
-  // TODO: подключить navigation и commands
+async function dispatch(command, args, cwd) {
   switch (command) {
     case "up":
+      return navigation.up(cwd);
     case "cd":
+      return navigation.cd(cwd, args.join(" "));
     case "ls":
-      return { success: false, error: "invalid" }; // пока заглушка
+      return navigation.ls(cwd);
     default:
       return { success: false, error: "invalid" };
   }
