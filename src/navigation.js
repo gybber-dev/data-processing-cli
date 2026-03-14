@@ -39,9 +39,9 @@ export async function ls(cwd) {
       .map((e) => ({ name: e.name, type: "file" }))
       .sort((a, b) => a.name.localeCompare(b.name));
 
-    const lines = [...folders, ...files].map(
-      (e) => `${e.name}    [${e.type}]`
-    );
+    const all = [...folders, ...files];
+    const maxNameLen = Math.max(...all.map((e) => e.name.length), 1);
+    const lines = all.map((e) => `${e.name.padEnd(maxNameLen)}  [${e.type}]`);
 
     return { success: true, output: lines.join("\n") };
   } catch {
