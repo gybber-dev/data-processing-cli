@@ -1,6 +1,9 @@
 import { createInterface } from "readline";
 import { stdin, stdout } from "process";
 import * as navigation from "./navigation.js";
+import * as countCmd from "./commands/count.js";
+import * as hashCmd from "./commands/hash.js";
+import * as hashCompareCmd from "./commands/hashCompare.js";
 
 const MESSAGES = {
   prompt: ">",
@@ -72,6 +75,12 @@ async function dispatch(command, args, cwd) {
       return navigation.cd(cwd, args.join(" "));
     case "ls":
       return navigation.ls(cwd);
+    case "count":
+      return countCmd.run(args, cwd);
+    case "hash":
+      return hashCmd.run(args, cwd);
+    case "hash-compare":
+      return hashCompareCmd.run(args, cwd);
     default:
       return { success: false, error: "invalid" };
   }
