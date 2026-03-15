@@ -4,6 +4,8 @@ import * as navigation from "./navigation.js";
 import * as countCmd from "./commands/count.js";
 import * as hashCmd from "./commands/hash.js";
 import * as hashCompareCmd from "./commands/hashCompare.js";
+import * as csvToJsonCmd from "./commands/csvToJson.js";
+import * as jsonToCsvCmd from "./commands/jsonToCsv.js";
 
 const MESSAGES = {
   prompt: ">",
@@ -81,6 +83,10 @@ async function dispatch(command, args, cwd) {
       return hashCmd.run(args, cwd);
     case "hash-compare":
       return hashCompareCmd.run(args, cwd);
+    case "csv-to-json":
+      return csvToJsonCmd.run(args, cwd);
+    case "json-to-csv":
+      return jsonToCsvCmd.run(args, cwd);
     default:
       return { success: false, error: "invalid" };
   }
