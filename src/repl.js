@@ -6,6 +6,8 @@ import * as hashCmd from "./commands/hash.js";
 import * as hashCompareCmd from "./commands/hashCompare.js";
 import * as csvToJsonCmd from "./commands/csvToJson.js";
 import * as jsonToCsvCmd from "./commands/jsonToCsv.js";
+import * as encryptCmd from "./commands/encrypt.js";
+import * as decryptCmd from "./commands/decrypt.js";
 
 const MESSAGES = {
   prompt: ">",
@@ -87,6 +89,10 @@ async function dispatch(command, args, cwd) {
       return csvToJsonCmd.run(args, cwd);
     case "json-to-csv":
       return jsonToCsvCmd.run(args, cwd);
+    case "encrypt":
+      return encryptCmd.run(args, cwd);
+    case "decrypt":
+      return decryptCmd.run(args, cwd);
     default:
       return { success: false, error: "invalid" };
   }
