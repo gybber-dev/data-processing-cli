@@ -8,6 +8,7 @@ import * as csvToJsonCmd from "./commands/csvToJson.js";
 import * as jsonToCsvCmd from "./commands/jsonToCsv.js";
 import * as encryptCmd from "./commands/encrypt.js";
 import * as decryptCmd from "./commands/decrypt.js";
+import * as logStatsCmd from "./commands/logStats.js";
 
 const MESSAGES = {
   prompt: ">",
@@ -93,6 +94,8 @@ async function dispatch(command, args, cwd) {
       return encryptCmd.run(args, cwd);
     case "decrypt":
       return decryptCmd.run(args, cwd);
+    case "log-stats":
+      return logStatsCmd.run(args, cwd);
     default:
       return { success: false, error: "invalid" };
   }
