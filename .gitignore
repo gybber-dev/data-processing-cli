@@ -5,3 +5,5 @@ node_modules
 tests*
 .idea
 .DS_Store
+test*
+workspace

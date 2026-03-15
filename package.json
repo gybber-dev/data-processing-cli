@@ -5,7 +5,14 @@
   "main": "src/main.js",
   "scripts": {
     "start": "node src/main.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node tests/run-all.js",
+    "test:navigation": "node tests/test-navigation.js",
+    "test:csv-json": "node tests/test-csv-json.js",
+    "test:count": "node tests/test-count.js",
+    "test:hash": "node tests/test-hash.js",
+    "test:encrypt-decrypt": "node tests/test-encrypt-decrypt.js",
+    "test:log-stats": "node tests/test-log-stats.js",
+    "test:repl": "node tests/test-repl.js"
   },
   "author": "",
   "license": "ISC",
